@@ -3,16 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <title>占い結果</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
+    <main>
 
-<h1>占い結果</h1>
+        <h1>🔮 占い結果 🔮</h1>
 
-<h2>運勢：{{ uranai_rank }}</h2>
+        <section class="result-box">
 
-<p>{{ result_message }}</p>
+            <h2 class="result">
+                今日の運勢
+                <br>
+                {{ uranai_rank }}
+            </h2>
 
-<a href="/uranai">戻る</a>
+            <p class="message">
+                {{ result_message }}
+            </p>
 
+        </section>
+
+        <button onclick="location.href='/uranai'">
+            戻る
+        </button>
+
+    </main>
 </body>
 </html>
